@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compra - JDY</title>
+
+<link rel="stylesheet" href="compra.css">
+</head>
+
+<body>
+
+<header>
+    <h1>COMPRAS</h1>
+    <a href="index.html" class="volver">← Volver</a>
+</header>
+
+<section class="contenedor">
+
+<h2>Compra de Productos</h2>
+
+<div class="form-compra">
+
+<label>Nombre</label>
+<input type="text" id="nombre">
+
+<label>Producto</label>
+<select id="tipo">
+<option value="250000">Lingote 1g</option>
+<option value="250000">Lingote 10g</option>
+<option value="250000">Lingote 100g</option>
+<option value="200000">Cadena Clásica</option>
+<option value="230000">Cadena Gruesa</option>
+<option value="180000">Pulsera Fina</option>
+<option value="250000">Anillo Premium</option>
+<option value="400000">Reloj Clásico</option>
+<option value="600000">Reloj Premium</option>
+<option value="300000">Krugerrand</option>
+</select>
+
+<label>Cantidad</label>
+<input type="number" id="gramos">
+
+<p id="total"></p>
+
+<button onclick="generarFactura()">Generar factura</button>
+<button class="comprar" onclick="enviarWhatsApp()">Comprar por WhatsApp</button>
+
+</div>
+
+<div class="factura" id="factura"></div>
+
+</section>
+
+<footer>
+<p>© 2026 INVERTIONS JDY</p>
+</footer>
+
+<script>
+function calcularTotal() {
+    let cantidad = document.getElementById("gramos").value;
+    let precio = document.getElementById("tipo").value;
+
+    if (!cantidad || cantidad <= 0) {
+        return parseInt(precio);
+    }
+
+    return cantidad * precio;
+}
+
+document.getElementById("gramos").addEventListener("input", () => {
+    let total = calcularTotal();
+    document.getElementById("total").textContent =
+        total ? "Total: $" + total.toLocaleString() + " COP" : "";
+});
+
+function generarFactura() {
+    let nombre = document.getElementById("nombre").value;
+    let cantidad = document.getElementById("gramos").value || 1;
+    let tipo = document.getElementById("tipo").selectedOptions[0].text;
+    let total = calcularTotal();
+
+    if (!nombre) {
+        alert("Completa el nombre");
+        return;
+    }
+
+    let numFactura = "JDY-" + Math.floor(Math.random() * 100000);
+    let fecha = new Date().toLocaleString();
+
+    document.getElementById("factura").innerHTML = `
+        <div class="factura-box">
+
+            <div class="factura-header">
+                <img src="logo.jpg.jpeg" class="logo-factura">
+                <div>
+                    <h2>INVERTIONS JDY</h2>
+                    <p><strong>Factura N°:</strong> ${numFactura}</p>
+                    <p><strong>Fecha:</strong> ${fecha}</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <p><strong>Cliente:</strong> ${nombre}</p>
+            <p><strong>Producto:</strong> ${tipo}</p>
+            <p><strong>Cantidad:</strong> ${cantidad}</p>
+
+            <hr>
+
+            <h3>Total: $${total.toLocaleString()} COP</h3>
+
+            <p class="gracias">Gracias por su compra</p>
+
+        </div>
+    `;
+
+    setTimeout(() => {
+        window.print();
+    }, 300);
+}
+
+function enviarWhatsApp() {
+    let nombre = document.getElementById("nombre").value;
+    let cantidad = document.getElementById("gramos").value || 1;
+    let tipo = document.getElementById("tipo").selectedOptions[0].text;
+    let total = calcularTotal();
+
+    if (!nombre) {
+        alert("Completa los datos");
+        return;
+    }
+
+    let mensaje = `Compra JDY:
+Cliente: ${nombre}
+Producto: ${tipo}
+Cantidad: ${cantidad}
+Total: $${total.toLocaleString()} COP`;
+
+    let url = "https://wa.me/573236124514?text=" + encodeURIComponent(mensaje);
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>

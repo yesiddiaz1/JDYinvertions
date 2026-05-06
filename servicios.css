@@ -1,0 +1,97 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #1a1a1a, #000);
+    color: white;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: rgba(0,0,0,0.6);
+    border-bottom: 1px solid gold;
+}
+
+header h1 {
+    color: gold;
+}
+
+/* BOTÓN VOLVER */
+.volver {
+    color: gold;
+    text-decoration: none;
+    border: 1px solid gold;
+    padding: 6px 15px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.volver:hover {
+    background: gold;
+    color: black;
+}
+
+/* CONTENEDOR */
+.contenedor {
+    text-align: center;
+    padding: 50px;
+}
+
+.contenedor h2 {
+    color: gold;
+    margin-bottom: 30px;
+}
+
+/* SERVICIOS */
+.servicio {
+    background: rgba(255,255,255,0.05);
+    margin: 20px auto;
+    padding: 25px;
+    width: 280px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,215,0,0.3);
+    transition: 0.3s;
+}
+
+.servicio:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px gold;
+}
+
+.servicio h3 {
+    color: gold;
+    margin-bottom: 10px;
+}
+
+.servicio p {
+    color: #ccc;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+}
+
+/* 🔥 FIX LINKS EN CARDS */
+a.card {
+    text-decoration: none;   /* quita subrayado */
+    color: inherit;
+    display: block;
+}
+
+/* Evita subrayado en textos internos */
+a.card * {
+    text-decoration: none;
+}

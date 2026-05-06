@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precios del Oro</title>
+<link rel="stylesheet" href="precios.css">
+</head>
+
+<body>
+
+<header>
+    <h1>PRECIOS</h1>
+    <a href="index.html" class="volver">← Volver</a>
+</header>
+
+<section class="contenedor">
+
+    <h2>Precios del Oro en Colombia</h2>
+
+    <!-- PRECIOS -->
+    <div class="precio">
+        <h3>Oro 24K</h3>
+        <p id="p24">$ 250.000 COP / gramo</p>
+    </div>
+
+    <div class="precio">
+        <h3>Oro 18K</h3>
+        <p id="p18">$ 190.000 COP / gramo</p>
+    </div>
+
+    <div class="precio">
+        <h3>Oro 14K</h3>
+        <p id="p14">$ 150.000 COP / gramo</p>
+    </div>
+
+    <!-- CALCULADORA -->
+    <div class="calculadora">
+        <h2>Calculadora de inversión</h2>
+
+        <input type="number" id="gramos" placeholder="Cantidad en gramos">
+
+        <select id="tipo">
+            <option value="250000">Oro 24K</option>
+            <option value="190000">Oro 18K</option>
+            <option value="150000">Oro 14K</option>
+        </select>
+
+        <button onclick="calcular()">Calcular</button>
+
+        <p id="resultado"></p>
+    </div>
+
+    <!-- BOTÓN -->
+    <button onclick="actualizar()">Actualizar precios</button>
+
+</section>
+
+<footer>
+    <p>© 2026 INVERTIONS JDY</p>
+</footer>
+
+<script>
+function actualizar() {
+    let p24 = 240000 + Math.floor(Math.random()*20000);
+    let p18 = 180000 + Math.floor(Math.random()*15000);
+    let p14 = 140000 + Math.floor(Math.random()*10000);
+
+    document.getElementById("p24").textContent = "$ " + p24.toLocaleString() + " COP / gramo";
+    document.getElementById("p18").textContent = "$ " + p18.toLocaleString() + " COP / gramo";
+    document.getElementById("p14").textContent = "$ " + p14.toLocaleString() + " COP / gramo";
+}
+
+function calcular() {
+    let gramos = document.getElementById("gramos").value;
+    let precio = document.getElementById("tipo").value;
+
+    let total = gramos * precio;
+
+    document.getElementById("resultado").textContent =
+        "Total: $ " + total.toLocaleString() + " COP";
+}
+</script>
+
+</body>
+</html>

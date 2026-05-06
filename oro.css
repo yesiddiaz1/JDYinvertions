@@ -1,0 +1,72 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #1a1a1a, #000);
+    color: white;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+header h1 {
+    color: gold;
+}
+
+/* BOTÓN VOLVER */
+.volver {
+    text-decoration: none;
+    color: gold;
+    border: 1px solid gold;
+    padding: 6px 15px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.volver:hover {
+    background: gold;
+    color: black;
+}
+
+/* CONTENIDO */
+.contenido {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 20px;
+}
+
+.contenido h2 {
+    color: gold;
+    margin-top: 30px;
+    margin-bottom: 10px;
+}
+
+.contenido p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+    border-top: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.card {
+    text-decoration: none;
+    color: inherit;
+}

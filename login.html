@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - JDY</title>
+
+<link rel="stylesheet" href="login.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login">
+
+    <h2>INVERSIONES JDY</h2>
+
+    <!-- FORM LOGIN -->
+    <div id="loginBox">
+        <input type="text" id="loginUser" placeholder="Usuario">
+        <input type="password" id="loginPass" placeholder="Contraseña">
+        <button onclick="login()">Ingresar</button>
+    </div>
+
+    <!-- REGISTRO -->
+    <div id="registerBox" style="display:none;">
+        <input type="text" id="regUser" placeholder="Nuevo usuario">
+        <input type="password" id="regPass" placeholder="Nueva contraseña">
+        <button onclick="registrar()">Crear cuenta</button>
+    </div>
+
+    <!-- RECUPERAR -->
+    <div id="recoverBox" style="display:none;">
+        <input type="text" id="recUser" placeholder="Usuario">
+        <button onclick="recuperar()">Ver contraseña</button>
+    </div>
+
+    <p id="msg"></p>
+
+    <div class="opciones">
+        <span onclick="mostrarLogin()">Login</span>
+        <span onclick="mostrarRegistro()">Registrarse</span>
+        <span onclick="mostrarRecuperar()">¿Olvidaste?</span>
+    </div>
+
+</div>
+
+<!-- LOGO -->
+<div class="logo">
+    <img src="logo.jpg.jpeg" alt="Logo JDY">
+</div>
+
+<script>
+/* OBTENER USUARIOS */
+function getUsers(){
+    return JSON.parse(localStorage.getItem("users")) || {};
+}
+
+/* GUARDAR USUARIOS */
+function saveUsers(users){
+    localStorage.setItem("users", JSON.stringify(users));
+}
+
+/* LOGIN */
+function login(){
+
+    let user = document.getElementById("loginUser").value;
+    let pass = document.getElementById("loginPass").value;
+
+    let users = getUsers();
+
+    if(users[user] && users[user] === pass){
+
+        localStorage.setItem("auth","ok");
+
+        // 🔥 REDIRECCIÓN A INDEX
+        window.location.href = "index.html";
+
+    } else {
+        document.getElementById("msg").textContent = "Usuario o contraseña incorrectos";
+    }
+}
+
+/* REGISTRO */
+function registrar(){
+
+    let user = document.getElementById("regUser").value;
+    let pass = document.getElementById("regPass").value;
+
+    let users = getUsers();
+
+    if(users[user]){
+        document.getElementById("msg").textContent = "Usuario ya existe";
+        return;
+    }
+
+    users[user] = pass;
+    saveUsers(users);
+
+    document.getElementById("msg").textContent = "Cuenta creada ✔";
+    mostrarLogin();
+}
+
+/* RECUPERAR */
+function recuperar(){
+
+    let user = document.getElementById("recUser").value;
+    let users = getUsers();
+
+    if(users[user]){
+        document.getElementById("msg").textContent = "Contraseña: " + users[user];
+    } else {
+        document.getElementById("msg").textContent = "Usuario no encontrado";
+    }
+}
+
+/* CAMBIAR VISTAS */
+function mostrarLogin(){
+    document.getElementById("loginBox").style.display = "block";
+    document.getElementById("registerBox").style.display = "none";
+    document.getElementById("recoverBox").style.display = "none";
+}
+
+function mostrarRegistro(){
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("registerBox").style.display = "block";
+    document.getElementById("recoverBox").style.display = "none";
+}
+
+function mostrarRecuperar(){
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("registerBox").style.display = "none";
+    document.getElementById("recoverBox").style.display = "block";
+}
+</script>
+
+</body>
+</html>

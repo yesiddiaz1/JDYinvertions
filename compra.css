@@ -1,0 +1,151 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #1a1a1a, #000000 70%);
+    color: #fff;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background: rgba(0,0,0,0.5);
+    border-bottom: 1px solid gold;
+}
+
+header h1 {
+    color: gold;
+}
+
+/* VOLVER */
+.volver {
+    color: gold;
+    text-decoration: none;
+    border: 1px solid gold;
+    padding: 6px 15px;
+    border-radius: 20px;
+}
+
+/* CONTENEDOR */
+.contenedor {
+    text-align: center;
+    padding: 60px;
+}
+
+/* FORM */
+.form-compra {
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    width: 320px;
+    margin: auto;
+    border-radius: 20px;
+}
+
+.form-compra label {
+    display: block;
+    margin-top: 15px;
+    color: gold;
+}
+
+.form-compra input,
+.form-compra select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: none;
+}
+
+/* BOTONES */
+button {
+    margin-top: 15px;
+    padding: 12px;
+    border: 2px solid gold;
+    background: transparent;
+    color: gold;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: gold;
+    color: black;
+}
+
+.comprar {
+    background: gold;
+    color: black;
+    font-weight: bold;
+}
+
+/* FACTURA */
+.factura {
+    margin-top: 30px;
+}
+
+.factura-box {
+    background: white;
+    color: black;
+    padding: 30px;
+    width: 350px;
+    margin: auto;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER FACTURA */
+.factura-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-factura {
+    width: 70px;
+    height: auto;
+}
+
+.factura-box h2 {
+    margin: 0;
+}
+
+.factura-box hr {
+    margin: 10px 0;
+}
+
+.gracias {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+}
+
+/* SOLO IMPRIME FACTURA */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .factura, .factura * {
+        visibility: visible;
+    }
+
+    .factura {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
+}
